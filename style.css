@@ -1,0 +1,107 @@
+body {
+    font-family: 'Arial', sans-serif;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+    color: #f1f1f1;
+}
+
+.background {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    overflow: hidden;
+}
+
+.particle {
+    position: absolute;
+    top: -50px;
+    width: 15px;
+    height: 15px;
+    background: #00ff99;
+    border-radius: 50%;
+    animation: float 15s linear infinite;
+}
+
+/* Assign different left positions using nth-child */
+.particle:nth-child(1) { left: 10%; animation-duration: 12s; }
+.particle:nth-child(2) { left: 30%; animation-duration: 15s; }
+.particle:nth-child(3) { left: 50%; animation-duration: 18s; }
+.particle:nth-child(4) { left: 70%; animation-duration: 20s; }
+
+@keyframes float {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    50% { opacity: 0.7; }
+    100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+}
+
+header {
+    text-align: center;
+    padding: 40px 0;
+    border-bottom: 3px solid #00ff99;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 3em;
+    color: #00ff99;
+}
+
+header p {
+    margin: 5px 0;
+    font-size: 1.2em;
+    color: #ccc;
+}
+
+section {
+    padding: 40px 50px;
+}
+
+h2 {
+    color: #00ff99;
+    margin-bottom: 15px;
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+}
+
+ul li {
+    background: rgba(0, 255, 153, 0.1);
+    margin: 10px 0;
+    padding: 15px;
+    border-left: 5px solid #00ff99;
+    transition: transform 0.3s, background 0.3s;
+}
+
+ul li:hover {
+    transform: translateX(10px);
+    background: rgba(0, 255, 153, 0.3);
+}
+
+.project-card {
+    background: rgba(0,255,153,0.1);
+    margin: 15px 0;
+    padding: 20px;
+    border-left: 5px solid #00ff99;
+    font-weight: bold;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.project-card:hover {
+    transform: scale(1.05) rotate(-1deg);
+    box-shadow: 0 0 20px #00ff99;
+}
+
+.fade {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.6s ease-out;
+}
+.fade.show {
+    opacity: 1;
+    transform: translateY(0);
+}
